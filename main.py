@@ -10,8 +10,9 @@
   jet_old_backup.py  — прежний jet.py
 """
 
+import asyncio
 import jet
 
 
 if __name__ == "__main__":
-    jet.main()
+    asyncio.run(jet.main())

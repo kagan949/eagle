@@ -53,6 +53,7 @@
   R               — заново (после поражения)
 """
 
+import asyncio
 import json
 import math
 import random
@@ -9057,12 +9058,13 @@ class Game:
     #  ЗАПУСК ИГРЫ
     # --------------------------------------------------------
 
-    def run(self, max_frames=None):
+    async def run(self, max_frames=None):
         frames = 0
         result = "menu"
         running = True
 
         while running:
+            await asyncio.sleep(0)
             dt = min(50.0, float(self.clock.tick(FPS)))
             self.anim_time += dt
             self.game_over_timer += dt if self.game_over else 0.0
@@ -9384,10 +9386,11 @@ class MainMenu:
         draw_text(screen, "ESC / TAB — ЗАКРЫТЬ", 12, (140, 170, 200),
                   (WIDTH // 2, 520), anchor="midtop")
 
-    def run(self):
+    async def run(self):
         running = True
         result = None
         while running:
+            await asyncio.sleep(0)
             dt = min(50.0, float(self.clock.tick(FPS)))
             self.time += dt
             mouse = pygame.mouse.get_pos()
@@ -9458,7 +9461,7 @@ class MainMenu:
 #  ЗАПУСК
 # ============================================================
 
-def main():
+async def main():
     pygame.init()
     pygame.display.set_caption("НЕБЕСНЫЙ ШТУРМ — Опасный полёт")
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -9474,15 +9477,16 @@ def main():
     while running:
         save_data = load_save()
         menu = MainMenu(screen, save_data)
-        choice = menu.run()
+        choice = await menu.run()
         if choice is None:
             break
 
         plane_index, difficulty = choice
         result = "menu"
         while True:
+            await asyncio.sleep(0)
             game = Game(plane_index, difficulty, screen=screen, save_data=menu.save_data)
-            result = game.run()
+            result = await game.run()
             if result == "restart":
                 continue
             break
@@ -9494,7 +9498,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
 
 
 
